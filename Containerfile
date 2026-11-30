@@ -1,4 +1,4 @@
-FROM docker.io/ubuntu@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
+FROM docker.io/ubuntu@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
 
 WORKDIR /tmp
 
@@ -13,8 +13,8 @@ LABEL org.opencontainers.image.title="linter"
 LABEL org.opencontainers.image.description="A container image composed of common linters"
 LABEL org.opencontainers.image.source="https://github.com/georglauterbach/linter"
 LABEL org.opencontainers.image.revision="${VSC_REVISION}"
-LABEL org.opencontainers.image.base.digest="d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db"
-LABEL org.opencontainers.image.base.name="docker.io/ubuntu"
+LABEL org.opencontainers.image.base.digest="29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd"
+LABEL org.opencontainers.image.base.name="docker.io/ubuntu:26.10"
 LABEL org.opencontainers.image.version="${VCS_VERSION}"
 
 ENV ACTIONLINT_VERSION=1.7.12
