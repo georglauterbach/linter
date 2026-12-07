@@ -3,8 +3,8 @@
 A container image & GitHub Action that you can use to run multiple linters.
 
 1. All linters are enabled by default. You can disable linters by setting environment variables of the form `ENABLE_<LINTER NAME>`.
-2. If you want to supply custom configuration files, set an environment variable of the form `<LINTER NAME>_CONFIG` and supply the path to the configuration as the value. The default linter configurations can be found in [`configuration/`](./configuration/).
-3. If you want to supply custom arguments to a linter, set `<LINTER_NAME>_CUSTOM_ARGUMENTS`. Take a look at [`entrypoint.sh`](./entrypoint.sh) to see which custom arguments are set for each linter.
+2. If you want to supply custom configuration files, set an environment variable of the form `CONFIG_FILE_<LINTER NAME>` and supply the path to the configuration as the value. The default linter configurations can be found in [`configuration/`](./configuration/).
+3. If you want to supply custom arguments to a linter, set `CUSTOM_ARGUMENTS_<LINTER_NAME>`. Take a look at [`entrypoint.sh`](./entrypoint.sh) to see which custom arguments are set for each linter.
 
 | Linter | Task | `LINTER NAME` |
 | :----- | :--- | :------------ |

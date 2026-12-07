@@ -33,22 +33,22 @@ inputs:
     required: false
     default: 'true'
 
-  actionlint_config:
+  config_file_actionlint:
     description: Path to actionlint configuration file
     required: false
-  editorconfig_checker_config:
+  config_file_editorconfig_checker:
     description: Path to editorconfig-checker configuration file
     required: false
-  hadolint_config:
+  config_file_hadolint:
     description: Path to hadolint configuration file
     required: false
-  shellcheck_config:
+  config_file_shellcheck:
     description: Path to shellcheck configuration file
     required: false
-  yamllint_config:
+  config_file_yamllint:
     description: Path to yamllint configuration file
     required: false
-  zizmor_config:
+  config_file_zizmor:
     description: Path to zizmor configuration file
     required: false
 
@@ -59,8 +59,10 @@ inputs:
 
 runs:
   using: docker
-  image: docker://ghcr.io/georglauterbach/linter:0.5.1
+  image: docker://ghcr.io/georglauterbach/linter:0.6.0
   env:
+    LOG_LEVEL: ${{ inputs.log_level }}
+
     ENABLE_ACTIONLINT: ${{ inputs.enable_actionlint }}
     ENABLE_EDITORCONFIG_CHECKER: ${{ inputs.enable_editorconfig_checker }}
     ENABLE_HADOLINT: ${{ inputs.enable_hadolint }}
@@ -68,11 +70,9 @@ runs:
     ENABLE_YAMLLINT: ${{ inputs.enable_yamllint }}
     ENABLE_ZIZMOR: ${{ inputs.enable_zizmor }}
 
-    ACTIONLINT_CONFIG: ${{ inputs.actionlint_config }}
-    EDITORCONFIG_CHECKER_CONFIG: ${{ inputs.editorconfig_checker_config }}
-    HADOLINT_CONFIG: ${{ inputs.hadolint_config }}
-    SHELLCHECK_CONFIG: ${{ inputs.shellcheck_config }}
-    YAMLLINT_CONFIG: ${{ inputs.yamllint_config }}
-    ZIZMOR_CONFIG: ${{ inputs.zizmor_config }}
-
-    LOG_LEVEL: ${{ inputs.log_level }}
+    CONFIG_FILE_ACTIONLINT: ${{ inputs.config_file_actionlint }}
+    CONFIG_FILE_EDITORCONFIG_CHECKER: ${{ inputs.config_file_editorconfig_checker }}
+    CONFIG_FILE_HADOLINT: ${{ inputs.config_file_hadolint }}
+    CONFIG_FILE_SHELLCHECK: ${{ inputs.config_file_shellcheck }}
+    CONFIG_FILE_YAMLLINT: ${{ inputs.config_file_yamllint }}
+    CONFIG_FILE_ZIZMOR: ${{ inputs.config_file_zizmor }}
