@@ -63,7 +63,7 @@ rules:
     forbid-explicit-octal: false
 
   quoted-strings:
-    quote-type: any # TODO change to 'consistent' when upgrading to version >=1.38.0
+    quote-type: consistent
     required: only-when-needed
     allow-quoted-quotes: false
     check-keys: false
