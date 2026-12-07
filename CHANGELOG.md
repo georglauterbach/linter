@@ -2,17 +2,22 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.5.1...HEAD)
+## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.6.0...HEAD)
 
 > [!NOTE]
 >
 > Changes and additions listed here have not been released yet.
 
-## [v0.5.1](https://github.com/georglauterbach/linter/releases/tag/v0.5.1)
+## [v0.6.0](https://github.com/georglauterbach/linter/releases/tag/v0.6.0)
 
 - **Updated**
   - Ubuntu base image: 6a06111 -> 29ac5e6
-  - `shellcheck`: 0.11.0 -> 0.12.0
+  - (breaking) `shellcheck`: 0.11.0 -> 0.12.0
+  - `libbash`: 12.1.1 -> 12.1.2
+- **Changed**
+  - (breaking) streamlined environment variable names and entrypoint script [`entrypoint.sh`](entrypoint.sh)
+  - (breaking) removed configuration files for `shellcheck` and `yamllint`
+  - (breaking) added `shellcheck` 0.12 configuration keys to [`.editorconfig`](.editorconfig)
 
 ## [v0.5.0](https://github.com/georglauterbach/linter/releases/tag/v0.5.0)
 
