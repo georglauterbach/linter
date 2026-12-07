@@ -2,11 +2,25 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.6.0...HEAD)
+## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.6.1...HEAD)
 
 > [!NOTE]
 >
 > Changes and additions listed here have not been released yet.
+
+## [v0.6.1](https://github.com/georglauterbach/linter/releases/tag/v0.6.1)
+
+- **Fixed**
+  - removed inputs and environment variable mappings from action; easily set them yourself like so:
+
+      ```yaml
+      - name: Run Linter
+        uses: georglauterbach/linter@v0.6.1
+        env:
+          LOG_LEVEL: trace
+          CONFIG_FILE_ACTIONLINT: .github/linter/actionlin.yaml
+          ENABLE_ZIZMOR: false
+      ```
 
 ## [v0.6.0](https://github.com/georglauterbach/linter/releases/tag/v0.6.0)
 
