@@ -2,15 +2,32 @@
 
 A container image & GitHub Action that you can use to run multiple linters.
 
-1. All linters are enabled by default. You can disable linters by setting environment variables of the form `ENABLE_<LINTER NAME>`.
-2. If you want to supply custom configuration files, set an environment variable of the form `CONFIG_FILE_<LINTER NAME>` and supply the path to the configuration as the value. The default linter configurations can be found in [`configuration/`](./configuration/).
-3. If you want to supply custom arguments to a linter, set `CUSTOM_ARGUMENTS_<LINTER_NAME>`. Take a look at [`entrypoint.sh`](./entrypoint.sh) to see which custom arguments are set for each linter.
+## Linters
 
-| Linter | Task | `LINTER NAME` |
-| :----- | :--- | :------------ |
-| [actionlint](https://github.com/rhysd/actionlint) | analysis of GitHub CI/CD workflows with a focus on correctness | `ACTIONLINT` |
-| [editorconfig-checker](https://github.com/editorconfig-checker/editorconfig-checker) | check [EditorConfig](https://editorconfig.org/) conformance | `EDITORCONFIG_CHECKER` |
-| [hadolint](https://github.com/hadolint/hadolint) | analysis of `Containerfile`s | `HADOLINT` |
-| [shellcheck](https://github.com/koalaman/shellcheck) | analysis of shell scripts | `SHELLCHECK` |
-| [yamllint](https://github.com/adrienverge/yamllint) | analysis of YAML files | `YAMLLINT` |
-| [zizmor](https://github.com/zizmorcore/zizmor) | analysis of GitHub CI/CD workflows with a focus on security | `ZIZMOR` |
+[`actionlint`]: https://github.com/rhysd/actionlint
+[`editorconfig-checker`]: https://github.com/editorconfig-checker/editorconfig-checker
+[`hadolint`]: https://github.com/hadolint/hadolint
+[`shellcheck`]: https://github.com/koalaman/shellcheck
+[`yamllint`]: https://github.com/adrienverge/yamllint
+[`zizmor`]: https://github.com/zizmorcore/zizmor
+
+| Linter                   | `LINTER NAME`          | Check                         |
+| :----------------------- | :--------------------- | :---------------------------- |
+| [`actionlint`]           | `ACTIONLINT`           | GitHub Actions (correctness)  |
+| [`editorconfig-checker`] | `EDITORCONFIG_CHECKER` | [EditorConfig](https://editorconfig.org/) conformance |
+| [`hadolint`]             | `HADOLINT`             | `Containerfile`s              |
+| [`shellcheck`]           | `SHELLCHECK`           | shell scripts                 |
+| [`yamllint`]             | `YAMLLINT`             | YAML files                    |
+| [`zizmor`]               | `ZIZMOR`               | GitHub Actions (security)     |
+
+## Configuration
+
+| Action                        | ENV Prefix (1)      | Values                                         |
+| :---------------------------- | :------------------ | :--------------------------------------------- |
+| enable or disable a linter    | `ENABLE_`           | `true` (default) or `false`                    |
+| use custom configuration file | `CONFIG_FILE_`      | path to configuration file                     |
+| use custom arguments          | `CUSTOM_ARGUMENTS_` | space-separated, unescaped (2) string of arguments |
+
+(1): Supply "`LINTER NAME`" after the environment variable prefix to refer to a specific linter.
+
+(2): All items are split at spaces and surrounded by `""` when used as arguments to the linter. Hence, you do not need extra escaping.
