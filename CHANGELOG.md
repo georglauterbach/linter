@@ -2,11 +2,20 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.6.3...HEAD)
+## [Unreleased](https://github.com/georglauterbach/linter/compare/v0.6.4...HEAD)
 
 > [!NOTE]
 >
 > Changes and additions listed here have not been released yet.
+
+## [v0.6.4](https://github.com/georglauterbach/linter/releases/tag/v0.6.4)
+
+- **Added**
+  - `node_modules/` is also now ignores by `editorconfig-checker` and `yamllint`
+  - more "const-correctness" to variables that are immutable
+- **Changed**
+  - the README is now more readable and contains extra information about argument splitting and escaping as well as information about `FIND_COMMAND_`
+  - allow "unsetting" custom arguments (to an empty string and hence, no arguments at all)
 
 ## [v0.6.3](https://github.com/georglauterbach/linter/releases/tag/v0.6.3)
 

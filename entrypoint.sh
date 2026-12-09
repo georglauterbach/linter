@@ -38,7 +38,7 @@ function run_linter() {
   esac
 
   log debug "configuration file = ${config_file:--}"
-  if [[ -n ${config_file:-} ]]; then
+  if [[ -n ${config_file} ]]; then
     if [[ ! -f ${config_file} ]]; then
       log warn "configuration file '${config_file}' found = false"
       return 1
@@ -52,7 +52,7 @@ function run_linter() {
     custom_arguments=("${config_file_argument}" "${config_file}" "${custom_arguments[@]}")
   fi
 
-  if [[ -z ${find_command:-} ]]; then
+  if [[ -z ${find_command} ]]; then
     log trace "command = ${name}${custom_arguments[*]+ ${custom_arguments[*]}}"
     if ${name} "${custom_arguments[@]}"; then
       log info 'success = true'
@@ -85,36 +85,42 @@ function run_linter() {
 }
 
 function parse_environment() {
-  ENABLE_ACTIONLINT=${ENABLE_ACTIONLINT:-true}
-  ENABLE_EDITORCONFIG_CHECKER=${ENABLE_EDITORCONFIG_CHECKER:-true}
-  ENABLE_HADOLINT=${ENABLE_HADOLINT:-true}
-  ENABLE_SHELLCHECK=${ENABLE_SHELLCHECK:-true}
-  ENABLE_YAMLLINT=${ENABLE_YAMLLINT:-true}
-  ENABLE_ZIZMOR=${ENABLE_ZIZMOR:-true}
+  readonly ENABLE_ACTIONLINT=${ENABLE_ACTIONLINT:-true}
+  readonly ENABLE_EDITORCONFIG_CHECKER=${ENABLE_EDITORCONFIG_CHECKER:-true}
+  readonly ENABLE_HADOLINT=${ENABLE_HADOLINT:-true}
+  readonly ENABLE_SHELLCHECK=${ENABLE_SHELLCHECK:-true}
+  readonly ENABLE_YAMLLINT=${ENABLE_YAMLLINT:-true}
+  readonly ENABLE_ZIZMOR=${ENABLE_ZIZMOR:-true}
 
   IFS=" " read -r -a CUSTOM_ARGUMENTS_ACTIONLINT \
-    <<< "${CUSTOM_ARGUMENTS_ACTIONLINT:--color -shellcheck $(command -v shellcheck)}"
+    <<< "${CUSTOM_ARGUMENTS_ACTIONLINT--color -shellcheck $(command -v shellcheck)}"
   IFS=" " read -r -a CUSTOM_ARGUMENTS_EDITORCONFIG_CHECKER \
-    <<< "${CUSTOM_ARGUMENTS_EDITORCONFIG_CHECKER:--color}"
+    <<< "${CUSTOM_ARGUMENTS_EDITORCONFIG_CHECKER--color}"
   IFS=" " read -r -a CUSTOM_ARGUMENTS_HADOLINT \
-    <<< "${CUSTOM_ARGUMENTS_HADOLINT:-}"
+    <<< "${CUSTOM_ARGUMENTS_HADOLINT-}"
   IFS=" " read -r -a CUSTOM_ARGUMENTS_SHELLCHECK \
-    <<< "${CUSTOM_ARGUMENTS_SHELLCHECK:---enable=all --severity=style}"
+    <<< "${CUSTOM_ARGUMENTS_SHELLCHECK---enable=all --severity=style}"
   IFS=" " read -r -a CUSTOM_ARGUMENTS_YAMLLINT \
-    <<< "${CUSTOM_ARGUMENTS_YAMLLINT:---strict --format github .}"
+    <<< "${CUSTOM_ARGUMENTS_YAMLLINT---strict --format github .}"
   IFS=" " read -r -a CUSTOM_ARGUMENTS_ZIZMOR \
-    <<< "${CUSTOM_ARGUMENTS_ZIZMOR:---quiet --persona=pedantic --no-online-audits --no-progress --format github --strict-collection .}"
+    <<< "${CUSTOM_ARGUMENTS_ZIZMOR---quiet --persona=pedantic --no-online-audits --no-progress --format github --strict-collection .}"
 
   local configuration_file_dir=/etc/linters/configuration
   readonly configuration_file_dir
 
-  CONFIG_FILE_EDITORCONFIG_CHECKER=${CONFIG_FILE_EDITORCONFIG_CHECKER-${configuration_file_dir}/editorconfig_checker.json}
-  CONFIG_FILE_HADOLINT=${CONFIG_FILE_HADOLINT-${configuration_file_dir}/hadolint.yaml}
-  CONFIG_FILE_YAMLLINT=${CONFIG_FILE_YAMLLINT-${configuration_file_dir}/yamllint.yaml}
-  CONFIG_FILE_ZIZMOR=${CONFIG_FILE_ZIZMOR-${configuration_file_dir}/zizmor.yaml}
+  readonly CONFIG_FILE_ACTIONLINT=${CONFIG_FILE_ACTIONLINT-}
+  readonly CONFIG_FILE_EDITORCONFIG_CHECKER=${CONFIG_FILE_EDITORCONFIG_CHECKER-${configuration_file_dir}/editorconfig_checker.json}
+  readonly CONFIG_FILE_HADOLINT=${CONFIG_FILE_HADOLINT-${configuration_file_dir}/hadolint.yaml}
+  readonly CONFIG_FILE_SHELLCHECK=${CONFIG_FILE_SHELLCHECK-}
+  readonly CONFIG_FILE_YAMLLINT=${CONFIG_FILE_YAMLLINT-${configuration_file_dir}/yamllint.yaml}
+  readonly CONFIG_FILE_ZIZMOR=${CONFIG_FILE_ZIZMOR-${configuration_file_dir}/zizmor.yaml}
 
-  FIND_COMMAND_HADOLINT=${FIND_COMMAND_HADOLINT-'( -name Dockerfile -or -name Containerfile )'}
-  FIND_COMMAND_SHELLCHECK=${FIND_COMMAND_SHELLCHECK-'-name *.sh'}
+  readonly FIND_COMMAND_ACTIONLINT=${FIND_COMMAND_ACTIONLINT-}
+  readonly FIND_COMMAND_EDITORCONFIG_CHECKER=${FIND_COMMAND_EDITORCONFIG_CHECKER-}
+  readonly FIND_COMMAND_HADOLINT=${FIND_COMMAND_HADOLINT-'( -name Dockerfile -or -name Containerfile )'}
+  readonly FIND_COMMAND_SHELLCHECK=${FIND_COMMAND_SHELLCHECK-'-name *.sh'}
+  readonly FIND_COMMAND_YAMLLINT=${FIND_COMMAND_YAMLLINT-}
+  readonly FIND_COMMAND_ZIZMOR=${FIND_COMMAND_ZIZMOR-}
 
   if ! [[ -v GITHUB_TOKEN || -v GH_TOKEN || -v ZIZMOR_GITHUB_TOKEN ]]; then
     export ZIZMOR_OFFLINE=true

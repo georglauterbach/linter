@@ -11,10 +11,12 @@ A container image & GitHub Action that you can use to run multiple linters.
 [`yamllint`]: https://github.com/adrienverge/yamllint
 [`zizmor`]: https://github.com/zizmorcore/zizmor
 
-| Linter                   | `LINTER NAME`          | Check                         |
+[EditorConfig]: https://editorconfig.org/
+
+| Linter                   | `LINTER NAME` in ENV   | Check                         |
 | :----------------------- | :--------------------- | :---------------------------- |
 | [`actionlint`]           | `ACTIONLINT`           | GitHub Actions (correctness)  |
-| [`editorconfig-checker`] | `EDITORCONFIG_CHECKER` | [EditorConfig](https://editorconfig.org/) conformance |
+| [`editorconfig-checker`] | `EDITORCONFIG_CHECKER` | [EditorConfig] conformance    |
 | [`hadolint`]             | `HADOLINT`             | `Containerfile`s              |
 | [`shellcheck`]           | `SHELLCHECK`           | shell scripts                 |
 | [`yamllint`]             | `YAMLLINT`             | YAML files                    |
@@ -22,12 +24,13 @@ A container image & GitHub Action that you can use to run multiple linters.
 
 ## Configuration
 
-| Action                        | ENV Prefix (1)      | Values                                         |
-| :---------------------------- | :------------------ | :--------------------------------------------- |
-| enable or disable a linter    | `ENABLE_`           | `true` (default) or `false`                    |
-| use custom configuration file | `CONFIG_FILE_`      | path to configuration file                     |
-| use custom arguments          | `CUSTOM_ARGUMENTS_` | space-separated, unescaped (2) string of arguments |
+| Action                        | ENV Prefix          | Value                                         |
+| :---------------------------- | :------------------ | :-------------------------------------------- |
+| enable or disable a linter    | `ENABLE_`           | `true` (default) or `false`                   |
+| use custom configuration file | `CONFIG_FILE_`      | path to configuration file                    |
+| use custom arguments          | `CUSTOM_ARGUMENTS_` | string \[1\] of arguments                     |
+| supply specific files \[2\]   | `FIND_COMMAND_`     | string \[1\] with an expression for `find(1)` |
 
-(1): Supply "`LINTER NAME`" after the environment variable prefix to refer to a specific linter.
+\[1\]: The string is split at each space; the resulting individual arguments are then surrounded by `""` when their command is invoked; hence, you do not need extra escaping.
 
-(2): All items are split at spaces and surrounded by `""` when used as arguments to the linter. Hence, you do not need extra escaping.
+\[2\]: This is currently only used by [`hadolint`] and [`shellcheck`]
