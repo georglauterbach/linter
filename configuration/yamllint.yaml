@@ -14,6 +14,7 @@ ignore:
   - .venv/
   - build/
   - dist/
+  - node_modules/
   - out/
   - site/
   - target/
