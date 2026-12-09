@@ -9,4 +9,4 @@ branding:
 
 runs:
   using: docker
-  image: docker://ghcr.io/georglauterbach/linter:0.6.2
+  image: docker://ghcr.io/georglauterbach/linter:0.6.3

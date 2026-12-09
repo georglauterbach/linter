@@ -6,8 +6,22 @@ yaml-files:
   - '*.yml'
 
 ignore:
-  - pnpm-lock.yaml
+  - .cache/
+  - .nx/
+  - .pnpm/
+  - .pnpm-store/
+  - .ruff_cache/
+  - .venv/
+  - build/
+  - dist/
+  - out/
+  - site/
+  - target/
+  - tmp/
+  - vendor/
+
   - .copier-answers.yml
+  - pnpm-lock.yaml
 
 rules:
   braces:
