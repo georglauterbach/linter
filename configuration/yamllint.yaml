@@ -10,7 +10,9 @@ ignore:
   - .nx/
   - .pnpm/
   - .pnpm-store/
+  - .pytest_cache/
   - .ruff_cache/
+  - .tox/
   - .venv/
   - build/
   - dist/
