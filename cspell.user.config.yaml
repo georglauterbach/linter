@@ -2,5 +2,7 @@
 ignoreWords:
   - libbash
   - pytest
+  - redir
+  - tlsv
   - venv
   - zizmor

@@ -10,6 +10,22 @@ All notable changes to this project will be documented in this file. The format 
 
 - **Updated**
   - Copier project template: 0.4.9 -> 0.5.1
+  - `libbash`: 12.1.2 -> 12.2.0
+- **Changed**
+  - `hadolint` and `shellcheck` now skip the same directories as `editorconfig-checker` and `yamllint` by default
+  - renamed the environment variable `VSC_REVISION` in the container image to `VCS_REVISION`
+  - the Ubuntu base image is now pinned by tag and digest
+- **Fixed**
+  - `editorconfig-checker` no longer skips directories whose names merely end like an ignored directory (e.g., `layout/` because of `out/`)
+  - a failing `find` (e.g., because of a typo in `FIND_COMMAND_`) is now reported as a failure
+  - the container image can now be built on ARM
+  - the release workflow no longer fails when the GitHub release already exists
+- **Added**
+  - the checksums of all downloaded linters are now verified
+  - tests for the entrypoint script
+  - usage examples and `LOG_LEVEL` in the README
+- **Removed**
+  - label `org.opencontainers.image.base.digest`
 
 ## [v0.6.5](https://github.com/georglauterbach/linter/releases/tag/v0.6.5)
 

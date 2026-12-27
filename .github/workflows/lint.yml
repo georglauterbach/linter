@@ -44,6 +44,9 @@ jobs:
       - name: Run Linter
         run: docker run --rm --volume ./:/tmp:ro linter
 
+      - name: Run Tests
+        run: ./tests/entrypoint.sh linter
+
   spelling:
     name: Spelling
     runs-on: ubuntu-latest
