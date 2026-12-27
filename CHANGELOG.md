@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file. The format 
 
 - **Updated**
   - Copier project template: 0.4.9 -> 0.5.1
-  - `libbash`: 12.1.2 -> 12.2.0
+  - `libbash`: 12.1.2 -> 13.0.0
 - **Changed**
   - `hadolint` and `shellcheck` now skip the same directories as `editorconfig-checker` and `yamllint` by default
   - renamed the environment variable `VSC_REVISION` in the container image to `VCS_REVISION`
