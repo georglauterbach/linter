@@ -1,2 +1,6 @@
 ---
-ignoreWords: []
+ignoreWords:
+  - libbash
+  - pytest
+  - venv
+  - zizmor

@@ -8,6 +8,9 @@ All notable changes to this project will be documented in this file. The format 
 >
 > Changes and additions listed here have not been released yet.
 
+- **Updated**
+  - Copier project template: 0.4.9 -> 0.5.1
+
 ## [v0.6.5](https://github.com/georglauterbach/linter/releases/tag/v0.6.5)
 
 - **Added**
@@ -42,7 +45,7 @@ All notable changes to this project will be documented in this file. The format 
         uses: georglauterbach/linter@v0.6.1
         env:
           LOG_LEVEL: trace
-          CONFIG_FILE_ACTIONLINT: .github/linter/actionlin.yaml
+          CONFIG_FILE_ACTIONLINT: .github/linter/actionlint.yaml
           ENABLE_ZIZMOR: false
       ```
 
