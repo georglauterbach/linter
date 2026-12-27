@@ -17,8 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  code:
-    name: Code
+  lint:
+    name: Lint # required status check on `main`
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
